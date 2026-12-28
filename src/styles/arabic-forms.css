@@ -1,0 +1,482 @@
+/*
+ * arabic-forms
+ *
+ * Every colour and size is a custom property, so a theme is a handful of
+ * overrides on :root or on any wrapper. Only logical properties are used:
+ * the same sheet serves right-to-left and left-to-right.
+ */
+
+:root {
+  --af-font: inherit;
+  --af-surface: #ffffff;
+  --af-ink: #17211d;
+  --af-muted: #5b6963;
+  --af-border: #b9c4be;
+  --af-subtle: #f1f5f3;
+  --af-brand: #0f6b52;
+  --af-brand-ink: #ffffff;
+  --af-danger: #b3261e;
+  --af-star: #b97700;
+  --af-radius: 8px;
+  --af-control-height: 44px;
+}
+
+[data-theme="dark"],
+.dark {
+  --af-surface: #16201c;
+  --af-ink: #e8efec;
+  --af-muted: #9fb0a8;
+  --af-border: #46554e;
+  --af-subtle: #202c27;
+  --af-brand: #5cc6a2;
+  --af-brand-ink: #07251b;
+  --af-danger: #ff9a92;
+  --af-star: #f0b64a;
+}
+
+.af-form,
+.af-field {
+  color: var(--af-ink);
+  font-family: var(--af-font);
+}
+
+.af-form *,
+.af-field * {
+  box-sizing: border-box;
+}
+
+/* ---- Form ---- */
+
+.af-form {
+  display: grid;
+  gap: 20px;
+  container-type: inline-size;
+}
+
+.af-form__header {
+  display: grid;
+  gap: 4px;
+}
+
+.af-form__title {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.5;
+}
+
+.af-form__description {
+  margin: 0;
+  color: var(--af-muted);
+  line-height: 1.7;
+}
+
+.af-form__fields {
+  display: grid;
+  gap: 16px;
+}
+
+.af-form__section {
+  margin: 8px 0 0;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--af-border);
+  font-size: 1rem;
+}
+
+/* The form's own width decides, so it also works inside a narrow dialog. */
+@container (min-width: 520px) {
+  .af-form__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .af-form__section,
+  .af-field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.af-submit {
+  min-block-size: var(--af-control-height);
+  padding-inline: 24px;
+  border: 0;
+  border-radius: var(--af-radius);
+  background: var(--af-brand);
+  color: var(--af-brand-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.af-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* ---- Field frame ---- */
+
+.af-field {
+  display: grid;
+  /* Not `auto`: an input's intrinsic width would push the field out of its column. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.af-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.af-required {
+  margin-inline-start: 3px;
+  color: var(--af-danger);
+}
+
+.af-message {
+  margin: 0;
+  color: var(--af-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.af-message--error {
+  color: var(--af-danger);
+}
+
+/* ---- Text controls ---- */
+
+.af-input,
+.af-group {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--af-control-height);
+  border: 1px solid var(--af-border);
+  border-radius: var(--af-radius);
+  background: var(--af-surface);
+  color: inherit;
+}
+
+.af-input,
+.af-group__input {
+  /* 16px at least: iOS zooms the page into anything smaller. */
+  font: inherit;
+  font-size: 1rem;
+}
+
+.af-input {
+  padding: 8px 12px;
+}
+
+.af-input--area {
+  line-height: 1.7;
+  resize: vertical;
+}
+
+/* Left-to-right content that still lines up with the Arabic label above it. */
+[dir="rtl"] .af-input--ltr {
+  text-align: right;
+}
+
+.af-input::placeholder,
+.af-group__input::placeholder {
+  color: var(--af-muted);
+  opacity: 0.75;
+}
+
+.af-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.af-group__input {
+  flex: 1;
+  min-inline-size: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.af-group__addon {
+  display: grid;
+  place-items: center;
+  padding-inline: 12px;
+  border-inline-start: 1px solid var(--af-border);
+  color: var(--af-muted);
+}
+
+.af-icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--af-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--af-radius);
+  background: transparent;
+  color: var(--af-muted);
+  cursor: pointer;
+}
+
+.af-icon-button:hover:not(:disabled) {
+  color: var(--af-ink);
+}
+
+/* ---- Focus, invalid, disabled ---- */
+
+.af-input:focus-visible,
+.af-group:focus-within {
+  border-color: var(--af-brand);
+  outline: 2px solid var(--af-brand);
+  outline-offset: 0;
+}
+
+.af-submit:focus-visible,
+.af-icon-button:focus-visible,
+.af-calendar__day:focus-visible,
+.af-calendar__select:focus-visible,
+.af-option input:focus-visible {
+  outline: 2px solid var(--af-brand);
+  outline-offset: 2px;
+}
+
+.af-field--invalid .af-input,
+.af-field--invalid .af-group {
+  border-color: var(--af-danger);
+}
+
+.af-field :disabled,
+.af-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* ---- Phone ---- */
+
+.af-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 64px;
+  padding-inline: 10px;
+  border-inline-end: 1px solid var(--af-border);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The native picker, stretched invisibly over the dial code. */
+.af-dial__select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  opacity: 0;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.af-dial:focus-within {
+  background: var(--af-subtle);
+}
+
+/* ---- Choices ---- */
+
+.af-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.af-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 32px;
+  cursor: pointer;
+}
+
+.af-option input {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  margin: 0;
+  accent-color: var(--af-brand);
+}
+
+.af-rating {
+  display: flex;
+  gap: 4px;
+}
+
+.af-rating__star {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--af-radius);
+  color: var(--af-border);
+  cursor: pointer;
+}
+
+.af-rating__star[data-filled] {
+  color: var(--af-star);
+}
+
+.af-rating__star input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.af-rating__star:focus-within {
+  outline: 2px solid var(--af-brand);
+}
+
+/* ---- One-time code ---- */
+
+.af-otp {
+  display: flex;
+  gap: 8px;
+}
+
+[dir="rtl"] .af-otp {
+  justify-content: flex-end;
+}
+
+.af-otp__box {
+  flex: 0 1 48px;
+  padding-inline: 0;
+  font-size: 1.25rem;
+  text-align: center;
+}
+
+/* ---- File ---- */
+
+.af-file {
+  position: relative;
+}
+
+.af-file__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.af-file__name {
+  flex: 1;
+  align-self: center;
+  overflow: hidden;
+  padding-inline: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.af-file__name[data-empty] {
+  color: var(--af-muted);
+}
+
+.af-file .af-icon-button {
+  position: relative;
+}
+
+/* ---- Hijri calendar ---- */
+
+.af-popover-anchor {
+  position: relative;
+}
+
+.af-calendar {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  display: grid;
+  gap: 8px;
+  inline-size: 308px;
+  max-inline-size: calc(100vw - 32px);
+  padding: 12px;
+  border: 1px solid var(--af-border);
+  border-radius: calc(var(--af-radius) + 4px);
+  background: var(--af-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);
+}
+
+.af-calendar__header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.af-calendar__header .af-icon-button {
+  inline-size: 32px;
+  block-size: 32px;
+}
+
+.af-calendar__select {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: 32px;
+  border: 1px solid var(--af-border);
+  border-radius: calc(var(--af-radius) - 2px);
+  background: var(--af-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.af-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.af-calendar__weekday {
+  color: var(--af-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.af-calendar__day {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--af-radius) - 2px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.af-calendar__day:hover {
+  background: var(--af-subtle);
+}
+
+.af-calendar__day[aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--af-brand);
+}
+
+.af-calendar__day[aria-pressed="true"] {
+  background: var(--af-brand);
+  color: var(--af-brand-ink);
+}
+
+.af-calendar__day[aria-disabled] {
+  color: var(--af-muted);
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* The chevron is drawn pointing left. */
+[dir="ltr"] .af-flip--end svg,
+[dir="rtl"] .af-flip:not(.af-flip--end) svg {
+  transform: scaleX(-1);
+}

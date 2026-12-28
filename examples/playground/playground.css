@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  background: var(--af-subtle);
+  color: var(--af-ink);
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 24px;
+  border-block-end: 1px solid var(--af-border);
+  background: var(--af-surface);
+}
+
+.pg-bar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.pg-bar select {
+  min-block-size: 36px;
+  border: 1px solid var(--af-border);
+  border-radius: 6px;
+  background: var(--af-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.pg-main {
+  display: grid;
+  gap: 24px;
+  max-inline-size: 720px;
+  margin: 32px auto;
+  padding-inline: 16px;
+}
+
+.pg-card {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--af-surface);
+}
+
+.pg-output {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #14201b;
+  color: #d9f2e6;
+  font-size: 0.8125rem;
+}
