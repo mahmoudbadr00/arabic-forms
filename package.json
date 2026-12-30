@@ -123,5 +123,19 @@
     "typescript-eslint": "^8.78.0",
     "vite": "^7.3.8",
     "yup": "^1.7.1"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "glob": "^14.0.9",
+    "test-exclude": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.31"
+    },
+    "jsdom": {
+      "parse5": "^8.1.1"
+    },
+    "@types/jsdom": {
+      "parse5": "^8.1.1"
+    }
   }
 }
